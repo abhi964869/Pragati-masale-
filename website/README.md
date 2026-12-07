@@ -50,4 +50,4 @@ Then connect your domain (for example pragatimasale.in) in the host's domain set
 - If you later add another outside service (analytics, payments, chat), its domain must be added to the Content-Security-Policy line in `_headers`, or the browser will block it.
 
 ## Caching rule
-CSS, JS and fonts are cached by browsers for a year. That is safe only because every page links them with `?v=...`. **Whenever you change `css/site.css`, `js/site.js` or `js/boot.js`, change the `?v=` value in all pages** (VS Code: Ctrl+Shift+H, replace `?v=20261207g` with a new value).
+CSS, JS and fonts are cached by browsers for a year. That is safe only because every page links them with `?v=...`. **Whenever you change `css/site.css`, `js/site.js` or `js/boot.js`, change the `?v=` value in all pages** (VS Code: Ctrl+Shift+H, replace `?v=20261207h` with a new value).

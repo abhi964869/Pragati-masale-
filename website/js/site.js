@@ -402,10 +402,10 @@
     var PHONE = '+91 8795117224';
     var FACTS = [
       'Pragati Masale Supplier and Traders is a family-run spice company in Bhadila Doyam, Deoria district, Uttar Pradesh. Proprietor: Anirudh Yadav.',
-      'Products shown on the site: coriander powder (dhaniya), chilli powder (mirch) and turmeric powder (haldi). Each comes in a sealed 100 g pouch.',
+      'Products shown on the site: Coriander Powder (Dhaniya), Chilli Powder (Mirch) and Turmeric Powder (Haldi). Each comes in a sealed 100 g pouch.',
       'Ingredients: whole coriander; whole dry red chilli; whole turmeric. No colour or preservative added. Vegetarian.',
       'Every pack shows the packed-on date and batch number. Best before is 12 months from packaging. Storage: cool, dry place, close the pack tightly after use.',
-      'Coming soon: meat masala and sabzi masala are next. Also on the way: garam masala, chicken masala, channa masala, chat masala, jeera powder, kasoori methi, pao bhaji masala, sambhar masala, rajma masala, yellow mirch powder, Kashmiri rogni mirch and more. They are not on sale yet; shops can send a wholesale enquiry to be told when each is ready.',
+      'Coming soon: Meat Masala and Sabzi Masala are next. Also on the way: Garam Masala, Chicken Masala, Channa Masala, Chat Masala, Jeera Powder, Kasoori Methi, Pao Bhaji Masala, Sambhar Masala, Rajma Masala, Yellow Mirch Powder, Kashmiri Rogni Mirch and more. They are not on sale yet; shops can send a wholesale enquiry to be told when each is ready.',
       'Process: select whole spices by smell, colour and condition; grind in own factory in small lots; check taste, aroma and colour; pack in printed pouches with date and batch number; dispatch from Deoria to homes and shops.',
       'Licences: FSSAI Reg. No. 12718032000112. Agmark C.A. A/2 2510. GSTIN 09AFIPY4814K1ZS (GST invoice for wholesale).',
       'Wholesale: shops and dealers fill the wholesale enquiry form with shop name, town and monthly quantity; the team writes back with rates and pack sizes.',
@@ -424,7 +424,7 @@
       FACTS
     ].join(NL);
     var FAQ = [
-      { q: 'What do you make?', a: 'Coriander (dhaniya), chilli (mirch) and turmeric (haldi) powder, each in a sealed 100 g pouch. Coming soon: meat masala and sabzi masala, with more after them.', link: ['products', 'See the range'] },
+      { q: 'What do you make?', a: 'Coriander Powder (Dhaniya), Chilli Powder (Mirch) and Turmeric Powder (Haldi), each in a sealed 100 g pouch. Coming soon: Meat Masala and Sabzi Masala, with more after them.', link: ['products', 'See the range'] },
       { q: 'How long does it stay fresh?', a: 'Best before is 12 months from packaging, and every pack shows its packed-on date and batch number. Keep it in a cool, dry place and close the pack tightly after use.' },
       { q: 'I run a shop. How do I order?', a: 'Send the wholesale enquiry with your shop name, town and monthly quantity, or call ' + PHONE + '. We write back with rates and pack sizes.', link: ['wholesale', 'Open the wholesale form'] },
       { q: 'Where is the factory?', a: 'Mfg. Village Bhadila II, PO Mahen, PS Madanpur, Tahsil Barhaj, District Deoria (U.P.) 274603. Walk-in buyers are welcome.', link: ['factory', 'Our factory page'] }
