@@ -15,13 +15,20 @@ fonts/            Figtree, Eczar, Kalam, Noto Sans Devanagari (woff2; the browse
 img/              logo + pack fronts + factory map (WebP)
 favicon.png, favicon.ico, apple-touch-icon.png
 _headers          security headers + cache rules for Netlify / Cloudflare Pages
+.nojekyll         tells GitHub Pages to serve files as-is
 ```
 Keep the folders together. Pages link to them by relative path.
 
 ## Deploy (all free)
 - **Netlify:** open app.netlify.com/drop and drag this whole `website` folder onto the page.
 - **Cloudflare Pages:** create a project, choose "Direct Upload" and upload this folder. Its servers in India make it the fastest option for Indian visitors.
-- **GitHub Pages:** push the folder to a repo, then go to Settings > Pages and deploy from the main branch. (GitHub ignores `_headers`, but the site still works.)
+- **GitHub Pages (set up):** push the whole project (the folder that holds `website/` and `.github/`) to a GitHub repo on the `main` branch. Then open Settings > Pages and set Source to **GitHub Actions**. Every push that changes `website/` publishes the site automatically, at `https://<user>.github.io/<repo>/` or at your own domain. On the way out the workflow (`.github/workflows/deploy-pages.yml`):
+  - minifies `css/site.css`, `js/site.js` and `js/boot.js`
+  - fixes the links in `404.html` so they work under `/<repo>/`
+  - builds `sitemap.xml` and adds it to `robots.txt`
+  - leaves out `README.md` and `_headers`
+
+  `website/.nojekyll` turns off GitHub's Jekyll processing, so files are served exactly as they are. For a custom domain, enter it under Settings > Pages > Custom domain.
 
 Then connect your domain (for example pragatimasale.in) in the host's domain settings.
 
@@ -37,7 +44,7 @@ Then connect your domain (for example pragatimasale.in) in the host's domain set
 - On a public host, the AI chat helper only offers its preset questions plus the phone number, because typed questions only work inside Claude.
 
 ## Security (already set up)
-- `_headers` sends a strict Content-Security-Policy (only this site's own scripts can run; only Google Maps may be framed), plus anti-clickjacking, no-sniff, HSTS, referrer and permissions headers. Netlify and Cloudflare Pages apply it automatically (GitHub Pages does not).
+- `_headers` sends a strict Content-Security-Policy (only this site's own scripts can run; only Google Maps may be framed), plus anti-clickjacking, no-sniff, HSTS, referrer and permissions headers. Netlify and Cloudflare Pages apply it automatically. GitHub Pages can't send custom headers, so every page also carries the same Content-Security-Policy and referrer policy as `<meta>` tags. If you change the policy, change it in `_headers` and in the `<meta http-equiv="Content-Security-Policy">` line of every page. (GitHub Pages can't block other sites from framing yours; only `_headers` hosts can.)
 - No inline JavaScript anywhere, so the policy can block injected scripts. Keep it that way: put new code in `js/site.js`.
 - Form fields have length limits; everything typed is shown as plain text, never as HTML.
 - If you later add another outside service (analytics, payments, chat), its domain must be added to the Content-Security-Policy line in `_headers`, or the browser will block it.
